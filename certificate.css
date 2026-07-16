@@ -1,0 +1,144 @@
+/* ==============================
+      CERTIFICATE PAGE STYLE
+============================== */
+
+
+.certificate-form{
+
+    max-width:700px;
+
+}
+
+
+
+
+
+.certificate-preview{
+
+    display:none;
+
+    margin-top:40px;
+
+    max-width:850px;
+
+    padding:50px;
+
+    background:white;
+
+    border:8px solid #0f5bb3;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+}
+
+
+
+
+
+.certificate-preview h2{
+
+    color:#0f5bb3;
+
+    font-size:32px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+
+
+.certificate-preview h3{
+
+    font-size:24px;
+
+    margin:15px 0;
+
+}
+
+
+
+
+
+.certificate-preview h1{
+
+    color:#111827;
+
+    font-size:38px;
+
+    margin:20px 0;
+
+}
+
+
+
+
+
+.certificate-preview p{
+
+    color:#555;
+
+    margin:12px;
+
+}
+
+
+
+
+
+#displayCourse{
+
+    color:#0f5bb3;
+
+}
+
+
+
+
+
+/* ==============================
+        MOBILE VIEW
+============================== */
+
+
+@media(max-width:768px){
+
+
+.certificate-preview{
+
+    padding:25px;
+
+}
+
+
+
+.certificate-preview h1{
+
+    font-size:28px;
+
+}
+
+
+
+.certificate-preview h2{
+
+    font-size:25px;
+
+}
+
+
+
+.certificate-preview h3{
+
+    font-size:20px;
+
+}
+
+
+
+}

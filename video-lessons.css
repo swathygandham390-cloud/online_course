@@ -1,0 +1,329 @@
+/* ==============================
+      VIDEO LESSON PAGE STYLE
+============================== */
+
+
+/* HERO BANNER */
+
+
+.lesson-banner{
+
+
+    height:350px;
+
+    background:linear-gradient(
+    rgba(15,91,179,0.85),
+    rgba(15,91,179,0.85)
+    ),
+    url("https://images.unsplash.com/photo-1523240795612-9a054b0db644")
+    center/cover;
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+    padding:20px;
+
+
+}
+
+
+
+.lesson-banner h1{
+
+    font-size:42px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.lesson-banner p{
+
+    font-size:18px;
+
+    margin-bottom:25px;
+
+}
+
+
+
+
+
+.lesson-banner button{
+
+
+    padding:12px 30px;
+
+    border:none;
+
+    border-radius:25px;
+
+    background:#ffd700;
+
+    color:#222;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+
+}
+
+
+
+
+
+
+
+
+/* VIDEO SECTION */
+
+
+.video-section{
+
+
+    padding:50px 40px;
+
+}
+
+
+
+.video-section h2{
+
+
+    text-align:center;
+
+    color:#0f5bb3;
+
+    font-size:32px;
+
+    margin-bottom:35px;
+
+
+}
+
+
+
+
+.video-cards{
+
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+
+}
+
+
+
+
+
+
+.video-card{
+
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+
+
+
+.video-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+
+
+
+.video-card img{
+
+
+    width:100%;
+
+    height:200px;
+
+    object-fit:cover;
+
+
+}
+
+
+
+
+
+.video-card h3{
+
+
+    color:#0f5bb3;
+
+    padding:20px 20px 5px;
+
+
+}
+
+
+
+
+.video-card p{
+
+
+    padding:0 20px;
+
+    color:#666;
+
+}
+
+
+
+
+.video-card a{
+
+
+    display:inline-block;
+
+    margin:20px;
+
+    padding:10px 25px;
+
+    background:#0f5bb3;
+
+    color:white;
+
+    border-radius:25px;
+
+
+}
+
+
+
+
+
+/* FOOTER */
+
+
+footer{
+
+
+    background:#111827;
+
+    color:white;
+
+    padding:20px;
+
+    text-align:center;
+
+
+}
+
+
+
+
+
+
+
+/* ==============================
+        TABLET VIEW
+============================== */
+
+
+@media(max-width:1000px){
+
+
+.video-cards{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+
+
+.lesson-banner h1{
+
+    font-size:34px;
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+/* ==============================
+        MOBILE VIEW
+============================== */
+
+
+@media(max-width:768px){
+
+
+.video-section{
+
+    padding:35px 20px;
+
+}
+
+
+
+.video-cards{
+
+    grid-template-columns:1fr;
+
+}
+
+
+
+.lesson-banner{
+
+    height:300px;
+
+}
+
+
+
+.lesson-banner h1{
+
+    font-size:28px;
+
+}
+
+
+
+.lesson-banner p{
+
+    font-size:15px;
+
+}
+
+
+
+}

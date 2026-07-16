@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectra Learning</title>
+    <style>
+    
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body{
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header{
+                    background:rgba(15, 91, 179, 0.959);
+                    color:#fff;
+                    position:sticky;
+                    top:0;
+                    z-index:999;
+                    
+                }
+
+                .navbar{
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    padding:15px 0;
+                    width:90%;
+                    max-width:1200px;
+                    margin:auto;
+                    position: relative;
+                    flex-wrap: wrap;
+                    gap: 12px;
+                }
+
+                .logo{
+                    display: flex;
+                    font-size:22px;
+                    font-weight:bold;
+                    align-items: center;
+                    gap: 12px;
+                }
+
+                .logo img{
+                    width:60px;
+                    height:70px;
+                    margin-right: 12px;
+                }
+
+                
+
+                nav ul{
+                    display:flex;
+                    list-style:none;
+                }
+
+                nav ul li{
+                    margin-left:25px;
+                }
+
+                nav ul li a{color:white;
+                    text-decoration:none;
+                }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            background: none;
+            border: 0;
+            padding: 0;
+            margin-left: auto;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* hero section */
+
+        .hero{
+            background:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://static.vecteezy.com/system/resources/thumbnails/082/064/504/small/back-to-school-education-footer-border-editable-school-supplies-banner-frame-flat-design-for-website-header-landing-page-classroom-learning-and-student-template-free-vector.jpg') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1{
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p{
+            font-size: 18px;
+            max-width: 800px;
+        }
+
+        .hero2{
+            background:linear-gradient(rgba(243, 245, 243, 0.5), rgba(33, 30, 245, 0.5));
+            width: 100%;
+            padding-top: 5px;
+            height: 250px;
+        }
+
+        .hero2 h2{
+            color: rgb(26, 22, 250);
+            font-size: 33px;
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .hero2 p{
+            font-size: 19px;
+            text-align: center;
+            color: rgb(252, 69, 13);
+        }
+
+        .courses{
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .courses h2{
+            font-size: 38px;
+            color: #1a2b4c;
+            margin-bottom: 60px;
+        }
+
+        .course-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .course-card{
+            background-color: #f5f5ff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease;
+
+        }
+
+        .course-card img{
+            width:100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .course-card h4{
+            font-size: 20px;
+        }
+
+        .course-card p{
+            font-size:15px;
+        }
+
+        .course-card:hover{
+            transform:translateY(-8px);
+
+        }
+
+       
+
+        .stats{
+            background: linear-gradient(rgba(50, 118, 196, 0.5), rgba(33, 30, 245, 0.5));
+            padding:50px 8%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stats-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+            width: 90%;
+        } 
+
+        .stat-box{
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease;
+            width: 70%;
+            margin: auto;
+            height:90%;
+        }
+
+        .stat-box img{
+            border-radius:10px;
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-box h3{
+            font-size: 28px;
+            margin: 15px 0;
+            color: #1a2b4c;
+        }
+
+        .stat-box p{
+            font-size: 16px;
+            color: #555;
+        }
+
+        footer{
+            background-color: #1a2b4c;
+            color: white;
+            text-align: center;
+            padding :20px 0;
+        }
+
+        footer p{
+            margin-bottom: 13px;
+        }
+
+        footer b{
+            font-size: 16px;
+        }
+
+        /*......tablet.....*/
+
+        @media screen and (max-width: 1024px) {
+            .navbar{
+                width: 95%;
+                padding:15px 5%;
+            }
+
+            .hamburger{
+                display: flex;
+            }
+
+            .navmenu{
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #143147;
+                flex-direction: column;
+                align-items: center;
+                z-index: 10;
+            }
+
+            .navmenu.active{
+                display: flex;
+            }
+
+            .navmenu ul{
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+
+            .navmenu ul li{
+                margin-left: 0;
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+         .about-grid{
+            grid-template-columns: 1fr;
+         }
+
+         .course-grid{
+            grid-template-columns: repeat(2, 1fr);
+         }
+
+         .stats-grid{
+            grid-template-columns: repeat(2, 1fr);
+         }
+
+        }
+
+        /*......mobile.....*/
+
+        @media screen and (max-width: 768px) {
+            .navbar{
+                width: 95%;
+                padding:15px 5%;
+            }
+
+            .hamburger{
+                display: flex;
+            }
+
+            .navmenu{
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #143474;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                z-index: 10;
+            }
+
+            .navmenu.active{
+                display: flex;
+            }
+
+            .navmenu ul{
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+
+            .navmenu ul li{
+                margin-left: 0;
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .about-grid{
+                grid-template-columns: 1fr;
+            }
+
+            .course-grid, .stats-grid{
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+
+        /* .....hamburger.....*/
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px,5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px,-5px);
+        }
+    </style>
+    </head>
+    <body>
+
+        <header>
+        <div class="navbar">
+                <div class="logo">
+                     <img src="logo.png" alt="logo">
+                     
+
+                     Spectra Learning
+                </div>
+
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav id="navMenu" class="navmenu">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="lms.html">LMS setup</a></li>
+                        <li><a href="videos.html">Video lessons</a></li>
+                        <li><a href="payment.html">Payment Gateway</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html" class="btn4">Login</a></li>
+                        <li><a href="signup.html" class="btn5">Sign Up</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+    </header>
+
+        <!-- 1st hero section -->
+        <section class="hero">
+            <h1>ABOUT US</h1>
+            <p>Shaping Future Leaders Through Excellence in Education and Skills Development.</p>
+        </section>
+
+        <!-- 2nd hero section -->
+        <section class="hero2">
+          <div class="about-grid">
+            <div>
+                <h2>WHO WE ARE</h2>
+                <p>SPECTRA is a leading educational institution dedicated to providing high-quality<br>
+                    education and training to prepare students for successful careers and personal growth.<br>
+                    We bridge the gap between academic learning and real-world application.</p>
+                <p> With 3000+ students trained and 200+ hiring partners, we are committed to 98% placement rate.</p>
+            </div>
+        
+          </div>
+        </section>
+
+        <!-- 3rd section: Courses-->
+
+        <section class="courses">
+            <h2>Our Courses</h2>
+
+            <div class="course-grid">
+
+                <div class="course-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA9654tnBcIimXYTPvMuu_FI6XlGQfcFIYJMyowfDNvQ&s=10">
+                    <h4>WEB DEVELOPMENT</h4>
+                    <p>HTML, CSS, JavaScript, React. Become a proficient full-stack developer in 3 months.</p>
+                </div>
+            
+
+                <div class="course-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDhvRaZPqMiS8mnBc3k1v_avlnH0WLbclLAcJxOQU5iA&s=10">
+                    <h4>DATA ANALYTICS</h4>
+                    <p>Excel, Python, R. Learn to analyze and visualize data for informed decision-making.</p>
+                </div>
+       
+          
+                <div class="course-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvxhBHDljRgNlhMNWSQv55_klSdI6Wr2Ys0fN14QfDgg&s=10">
+                    <h4>UI/UX DESIGN</h4>
+                    <p>Figma, Adobe XD. Master the art of creating intuitive and engaging user experiences.</p>
+                </div>
+
+          
+                <div class="course-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR415BbfjSYaJPQg90q6hI_THStrBIVxLcybEk_LgUfJg&s=10">
+                    <h4>DIGITAL MARKETING</h4>
+                    <p>SEO, Google Ads, Social Media Marketing. Learn to drive traffic and generate leads for your business.</p>
+                </div>
+          
+            
+          
+                <div class="course-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTudeqsUexPv0POIJ0BAVd3H-XFheIHsy9a6lRHCBqn2g&s=10">
+                    <h4>AI & MACHINE LEARNING</h4>
+                    <p>Python, Machine Learning, AI Projects. Build the next generation of intelligent applications.</p>
+                </div>
+          
+
+                <div class="course-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG16WRBnDLWiAJQZP_VsGugryB-LM0MgXoDCzVUimeIQ&s=10">
+                    <h4>CLOUD COMPUTING</h4>
+                    <p>AWS, Azure, Google Cloud, DevOps. Learn to deploy and manage applications in the cloud.</p>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- 4th section: Awards + statistics -->
+
+        <section class="stats">
+            <div class="stats-grid">
+
+                <div class="stat-box">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrbWVsKha6lMk9RVeJTEpHhw7ZeLO2kJtOAgwLFt5G6A&s=10">
+                    <h3>3000+</h3>
+                    <p>Students Trained</p>
+                </div>
+
+                <div class="stat-box">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV6Sx1aEtx3QKssAjp3L2sNlRLw7jkFJ5itS7Hx30vWw&s=10">
+                    <h3>50+</h3>
+                    <p>Expert Educators</p>
+                </div>
+
+                <div class="stat-box">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQza9JHK_N9d1WRoAZrHTo4HHq4tq4V2kNvKB-TPxnuUA&s=10">
+                    <h3>95%</h3>
+                    <p>Placement Rate</p>
+                </div>
+
+                <div class="stat-box">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQySnhE_7lcnkNzKm16zmFlEIffbfh74Lhc2Mn8GfdzmQ&s=10">
+                    <h3>200+</h3>
+                    <p>Hiring Partners</p>
+                </div>
+
+                <div class="stat-box">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLOM6nA-zfYMlESGoep153O-LIBEbnOawivdLj8Qn2vQ&s=10">
+                    <h3>10+</h3>
+                    <p>Years of Experience</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5th section: footer -->
+
+        <footer>
+            <p>&copy; 2026 SPECTRA LEARNING. All rights reserved.</p>
+            <b>Contact Us: info@spectra.com | Phone: +1 (123) 456-7890</b>
+        </footer>
+
+        <script>
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('#navMenu');
+
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', () => {
+                    const isOpen = navMenu.classList.toggle('active');
+                    hamburger.classList.toggle('active', isOpen);
+                    hamburger.setAttribute('aria-expanded', String(isOpen));
+                });
+            }
+         </script>
+    </body>
+    </html>

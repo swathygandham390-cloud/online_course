@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Spectra Learning</title>
+    <link rel="stylesheet" href="payment.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+   <header>
+        <div class="navbar">
+                <div class="logo">
+                     <img src="spectra.webp" alt="logo">
+                     
+
+                     Spectra Learning
+                </div>
+                <button class="menu-toggle" id="menu-toggle" title="Toggle navigation menu" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <nav id="nav-links" class="nav-links">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="lms.html">LMS setup</a></li>
+                        <li><a href="videos.html">Video lessons</a></li>
+                        <li><a href="payment.html">Payment Gateway</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html" class="btn4">Login</a></li>
+                        <li><a href="signup.html" class="btn5">Sign Up</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+    </header>
+
+    <div class="checkout-container">
+        
+        <div class="payment-section">
+            <h2>Secure Checkout</h2>
+            
+            <div class="payment-tabs">
+                <div class="tab active" onclick="switchTab('card')">
+                    <i class="fa-solid fa-credit-card"></i> Credit Card
+                </div>
+                <div class="tab" onclick="switchTab('UPI')">
+                    <i class="fa-solid fa-UPI"></i> UPI
+                </div>
+            </div>
+
+            <form id="card-form" class="payment-form active" onsubmit="event.preventDefault();">
+                <div class="input-group">
+                    <label for="card-name">Cardholder Name</label>
+                    <input type="text" id="card-name" placeholder="Name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="card-number">Card Number</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="card-number" placeholder="XXXX XXXX XXXX" maxlength="19" required>
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+
+                <div class="inline-inputs">
+                    <div class="input-group">
+                        <label for="card-expiry">Expiry Date</label>
+                        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="card-cvc">CVC</label>
+                        <input type="password" id="card-cvc" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-pay">Pay Amount Securely</button>
+            </form>
+
+            <div id="UPI-form" class="payment-form text-center">
+                <p>You will be redirected to UPI to complete your purchase safely.</p>
+                <button class="btn-UPI-submit">
+                    <i class="fa-brands fa-UPI"></i> Proceed to UPI
+                </button>
+            </div>
+
+            <p class="security-note"><i class="fa-solid fa-shield-halved"></i> 256-bit SSL Encrypted Payment</p>
+        </div>
+
+        <div class="summary-section">
+            <h3>Order Summary</h3>
+            
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop" alt="Course Thumbnail" class="course-img">
+                <div class="course-details">
+                    <h4>Ultimate Full-Stack Web Development Bootcamp</h4>
+                    <p class="instructor">By Dr. Angela Yu</p>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i> 4.9 <span>(45,000 reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="coupon-container">
+                <input type="text" placeholder="Promo Code" id="coupon-input">
+                <button type="button" onclick="applyCoupon()">Apply</button>
+            </div>
+
+            <hr>
+
+            <div class="price-breakdown">
+                <div class="price-row">
+                    <span>Original Price</span>
+                    <span>100% price</span>
+                </div>
+                <div class="price-row discount">
+                    <span>Discount (35% Off)</span>
+                    <span>65% price</span>
+                </div>
+                <div class="price-row active-coupon" id="coupon-row">
+                    <span>Coupon Code</span>
+                    <span id="coupon-discount">-Rs 0.00</span>
+                </div>
+                <hr>
+                <div class="price-row total">
+                    <span>Total:</span>
+                    <span id="total-price">65% price</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <h3>Spectra Learning</h3>
+                <p>Empowering learners with industry-ready online courses and secure payment services.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: support@spectrealearning.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Secure Payments | SSL Protected</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Spectra Learning. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            // Switch icon between bars and close X
+            const icon = menuToggle.querySelector('i');
+            if(navLinks.classList.contains('open')) {
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                icon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        // Payment Form Switcher
+        function switchTab(type) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.payment-form').forEach(form => form.classList.remove('active'));
+
+            if (type === 'card') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('card-form').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('paypal-form').classList.add('active');
+            }
+        }
+
+        // Coupon Engine Mockup
+        function applyCoupon() {
+            const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+            if (code === 'LEARN10') {
+                document.getElementById('coupon-row').style.display = 'flex';
+                document.getElementById('coupon-discount').innerText = '-$10.00';
+                document.getElementById('total-price').innerText = '$89.00';
+                document.querySelector('.btn-pay').innerText = 'Pay $89.00 Securely';
+                alert('Success! Code "LEARN10" applied ($10.00 extra savings).');
+            } else {
+                alert('Invalid Coupon. Try applying code: "LEARN10"');
+            }
+        }
+    </script>
+</body>
+</html>

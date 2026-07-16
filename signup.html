@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Online Courses</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+                <div class="logo">
+                     <img src="logoOCW.png" alt="logo">
+                     
+
+                     Spectra Learning
+                </div>
+                <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+                
+                <nav id="navMenu">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="lmssetup.html">LMS setup</a></li>
+                        <li><a href="videos.html">Video lessons</a></li>
+                        <li><a href="payment.html">Payment Gateway</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html" class="btn4">Login</a></li>
+                        <li><a href="signup.html" class="btn5">Sign Up</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+    </header>
+    <div class="signup-page">
+        <div class="signup-card">
+            <div class="signup-header">
+                <h1>Create your account</h1>
+                <p>Join now to access the best online courses and learning tools.</p>
+            </div>
+
+            <form class="signup-form">
+                <div class="input-group">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="full-name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group half-width">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create password" required>
+                    </div>
+                    <div class="input-group half-width">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm password" required>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+                </div>
+
+                <button type="submit">Sign Up</button>
+                <p class="small-text">Already have an account? <a href="login.html">Log in</a></p>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Spectra Online Courses. All rights reserved.</p>
+    </footer>
+    <script>
+const btn = document.querySelector('.hamburger');
+const nav = document.getElementById('navMenu');
+const backdrop = document.createElement('div');
+backdrop.className = 'menu-backdrop';
+document.body.appendChild(backdrop);
+
+function closeMenu(){
+  nav.classList.remove('open');
+  btn.setAttribute('aria-expanded','false');
+  backdrop.classList.remove('visible');
+}
+btn.addEventListener('click', ()=>{
+  const opened = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', opened);
+  backdrop.classList.toggle('visible', opened);
+});
+backdrop.addEventListener('click', closeMenu);
+nav.querySelectorAll('a').forEach(a=> a.addEventListener('click', closeMenu));
+</script>
+</body>
+</html>

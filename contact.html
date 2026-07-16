@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        body{
+            background-color: #f8f9fa;
+            color:#333;
+        }
+
+        header{
+                    background:rgba(15, 91, 179, 0.959);
+                    color:#fff;
+                    position:sticky;
+                    top:0;
+                    z-index:999;
+                    
+                }
+
+                .navbar{
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    padding:15px 0;
+                    width:90%;
+                    max-width:1200px;
+                    margin:auto;
+                    position: relative;
+                }
+
+                .logo{
+                    display: flex;
+                    font-size:22px;
+                    font-weight:bold;
+                    align-items: center;
+                }
+
+                .logo img{
+                    width:60px;
+                    height:60px;
+                }
+
+                
+
+                nav ul{
+                    display:flex;
+                    list-style:none;
+                }
+
+                nav ul li{
+                    margin-left:25px;
+                }
+
+                nav ul li a{
+                    color:white;
+                    text-decoration:none;
+                }
+
+                @media (max-width: 768px) {
+            .navbar {
+                width: 100%;
+                padding: 15px 16px;
+                position: relative;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .navbar .hamburger {
+                display: flex;
+                visibility: visible;
+                opacity: 1;
+                position: absolute;
+                right: 16px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: #ffffff;
+                border: 2px solid #0d47a1;
+                padding: 6px;
+                border-radius: 6px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            }
+
+            .navbar .hamburger span {
+                background: #0d47a1;
+                height: 3px;
+            }
+
+            nav#navMenu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100%;
+                background: rgba(15, 91, 179, 0.98);
+                display: flex;
+                align-items: flex-start;
+                padding-top: 80px;
+                transition: right 0.28s ease;
+                z-index: 1000;
+            }
+
+            nav#navMenu.open {
+                right: 0;
+            }
+
+            nav#navMenu ul {
+                flex-direction: column;
+                gap: 18px;
+                padding-left: 14px;
+            }
+
+            nav#navMenu ul li {
+                margin-left: 0;
+            }
+
+            nav#navMenu ul li a {
+                color: black;
+                font-size: 18px;
+            }
+
+        }
+
+        .contact-banner {
+            background: linear-gradient(rgba(145, 180, 233, 0.85),rgba(145,100,233,0.85));
+            color:white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .contact-banner h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .contact-banner p {
+            font-size: 18px;
+        }
+
+
+        .contact-container {
+            max-width:1100;
+            margin: 60px auto;
+            display: flex;
+            padding: 0 20px;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-form {
+            flex: 1.2;
+            min-width: 300px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-form h2 {
+            color:#0d47a1;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color:#0d47a1;
+        }
+
+        .form-group input,
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #0d47a1;
+            box-shadow: 0 0 5px rgba(13,71,161,0.2);
+        }
+
+        .btn-submit {
+            background-color: #ff6f00;
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #e65c00;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-box  {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-left: 5px solid #0d47a1;
+        }
+
+        .info-box h3 {
+            color:#0d47a1;
+            margin-bottom: 10px;
+            
+        }
+
+        .info-box p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 36px;
+            height: 28px;
+            background: rgba(255,255,255,0.18);
+            border: 2px solid #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001;
+            padding: 6px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: #fff;
+            border-radius: 2px;
+        }
+
+
+
+
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0d47a1;
+            color: white;
+            
+        }
+    </style>
+</head>
+<body>
+<header>
+        <div class="navbar">
+                <div class="logo">
+                     <img src="spectra.png" alt="logo">
+
+                     Spectra Learning
+                </div>
+
+                <button type="button" class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+      </button>
+                
+                <nav id="navMenu">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="lms.html">LMS setup</a></li>
+                        <li><a href="videos.html">Video lessons</a></li>
+                        <li><a href="payment.html">Payment</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html" class="btn4">Login</a></li>
+                        <li><a href="signup.html" class="btn5">Sign Up</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+    </header>
+
+      
+
+    <section class="contact-banner">
+        <h1>contact us</h1>
+        <p>Have questions? We're here to help you start your tech journey!</p>
+    </section>
+
+    <section class="contact-container">
+
+        <div class="contact-form">
+            <h2>Send Us a Message</h2>
+
+            <form>
+                <div class="form-group">
+                    <label>Full name</label>
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>phone number</label>
+                    <input type="tel" name="phone" placeholder="Enter your phone number" required>      
+                </div>
+
+                <div class="form-group">
+                    <label>Course interested in</label>
+                    <select>
+                        <option>select a course</option>
+
+                        <option>python + AI</option>
+
+                        <option>web development</option>
+
+                        <option>data science</option>       
+
+                        <option>cyber security</option>
+
+                        <option>cloud computing </option>
+
+                        <option>data analytics</option>
+
+                        <option>Java fullstack</option>
+
+                        <option>Mobile app development</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" placeholder="Enter your message" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <div class="info-box">
+                <h3>Our Address</h3>
+                <p>Spectra</p>
+                <p>123 Tech Street, Innovation City</p>
+                <p>pune, maharashtra 444601</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Call Us</h3>
+                <p>+91 123 456 7890</p>
+                <p>+91 987 654 3210</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Email Us</h3>
+                <p>support@spectra.com</p>
+                <p>info@spectra.com</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Office Hours</h3>
+                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                <p>Saturday: 10:00 AM - 4:00 PM</p>
+                <p>Sunday: Closed </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <p>&copy; 2026 Spectra Learning. All Rights Reserved.</p>
+    </div>
+</div>
+
+<script>
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                const isOpen = navMenu.classList.toggle('open');
+                hamburger.setAttribute('aria-expanded', isOpen);
+            });
+
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+    </script>
+</body>
+   
+</html>
